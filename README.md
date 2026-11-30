@@ -107,3 +107,4 @@ Some static files must be manually setup :
 - `~/.kube/static-kubeconfigs/<files>`
 - `~/passwords.kdbx`
 - `~/.aws/credentials`
+- `~/.config/containers/auth.json`
