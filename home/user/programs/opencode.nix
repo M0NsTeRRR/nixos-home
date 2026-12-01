@@ -15,7 +15,7 @@ in
     package = pkgs-unstable.opencode;
     settings = {
       share = "disabled";
-      autoupdate = false;
+      update = "disable";
 
       permissions = [
         {
