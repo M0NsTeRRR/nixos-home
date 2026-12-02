@@ -15,6 +15,15 @@
             "~/.kube/config"
           ];
         }
+        {
+          kind = "vault";
+          paths = [ "secret/kubeconfig" ];
+          config = {
+            vaultAPIAddress = "https://openbao.unicornafk.fr:8200";
+            vaultEngineVersion = "v2";
+            vaultKeyKubeconfig = "kubeconfig";
+          };
+        }
       ];
     };
   };

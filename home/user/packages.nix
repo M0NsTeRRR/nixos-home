@@ -57,6 +57,7 @@ let
     zizmor # Tool for finding security issues in GitHub Actions setups
     wireguard-tools # wireguard vpn
     kopia-ui
+    openbao
 
     # misc
     engrampa # file archiver for MATE
