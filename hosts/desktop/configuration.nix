@@ -47,7 +47,6 @@
     solaar = {
       enable = true;
     };
-
     stateVersion = "24.05";
   };
 

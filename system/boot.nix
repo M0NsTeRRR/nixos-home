@@ -3,7 +3,6 @@
   environment.systemPackages = [ pkgs.sbctl ];
 
   boot = {
-    initrd.systemd.enable = true;
     kernel.sysctl = {
       # ANSSI R9
       "kernel.dmesg_restrict" = 1;

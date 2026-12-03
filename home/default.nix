@@ -49,10 +49,8 @@ in
       };
 
       users.${config.mySystem.user.name} = {
-        disabledModules = [ "programs/fish.nix" ];
+        disabledModules = [ ];
         imports = [
-          (inputs.home-manager-unstable + "/modules/programs/devenv.nix")
-          (inputs.home-manager-unstable + "/modules/programs/fish.nix")
           ./user
         ]
         ++ lib.optionals (inputs ? noctalia) [
