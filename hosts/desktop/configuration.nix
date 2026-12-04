@@ -1,4 +1,9 @@
-{ lib, config, ... }:
+{
+  lib,
+  config,
+  pkgs-unstable,
+  ...
+}:
 {
   imports = [
     ./hardware-configuration.nix
@@ -44,6 +49,7 @@
         "2a0c:b641:02c0:104::11/128"
       ];
     };
+    openlinkhub.enable = true;
     solaar = {
       enable = true;
     };
@@ -51,6 +57,18 @@
   };
 
   home-manager.users.${config.mySystem.user.name} = {
+    services.openlinkhub = {
+      enable = true;
+      package = lib.mkForce pkgs-unstable.openlinkhub;
+      dashboard.enable = true;
+      memory = {
+        enable = true;
+        sku = "CMH32GX5M2B6200C36";
+        smb = config.mySystem.openlinkhub.smbus;
+        type = 5;
+      };
+    };
+
     wayland.windowManager.hyprland.extraConfig = lib.concatStringsSep "\n" [
       ''
         -----------------------

@@ -33,6 +33,18 @@
       default = false;
       description = "Enable NVIDIA.";
     };
+    openlinkhub = {
+      enable = lib.mkOption {
+        type = with lib.types; bool;
+        default = false;
+        description = "Enable the udev rules required by OpenLinkHub.";
+      };
+      smbus = lib.mkOption {
+        type = with lib.types; str;
+        default = "i2c-0";
+        description = "SMBus controller of the RGB memory (see `i2cdetect -l`).";
+      };
+    };
     solaar.enable = lib.mkOption {
       type = with lib.types; bool;
       default = false;

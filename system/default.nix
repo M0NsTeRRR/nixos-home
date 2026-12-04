@@ -22,6 +22,7 @@
     ./nix-ld.nix
     ./nixsettings.nix
     ./nvidia.nix
+    ./openlinkhub.nix
     ./printer.nix
     ./security.nix
     ./solaar.nix
