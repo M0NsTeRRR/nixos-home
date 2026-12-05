@@ -13,6 +13,11 @@ in
   programs.opencode = {
     enable = true;
     package = pkgs-unstable.opencode;
+
+    cli.theme.name = "opencode";
+
+    skills.skill-creator = "${anthropic-skills}/skills/skill-creator";
+
     settings = {
       share = "disabled";
       update = "disable";
@@ -99,10 +104,4 @@ in
     };
   };
 
-  xdg.configFile."opencode/skills/skill-creator".source = "${anthropic-skills}/skills/skill-creator";
-
-  xdg.configFile."opencode/cli.json".text = builtins.toJSON {
-    "$schema" = "https://opencode.ai/v2/cli.json";
-    theme.name = "opencode";
-  };
 }
