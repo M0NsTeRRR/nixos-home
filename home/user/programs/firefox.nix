@@ -37,6 +37,9 @@
 
           # disable clipboard events for annoying websites that block them
           "dom.event.clipboardevents.enabled" = false;
+
+          # use french and english spell checkers simultaneously
+          "spellchecker.dictionary" = "fr,en-US";
         };
       };
     };
@@ -116,17 +119,22 @@
         # extension id can be found in about:support
         # uBlock Origin
         "uBlock0@raymondhill.net" = {
-          install_url = "https://addons.mozilla.org/firefox/downloads/latest/ublock-origin/latest.xpi";
+          install_url = "https://addons.mozilla.org/firefox/downloads/latest/uBlock0@raymondhill.net/latest.xpi";
           installation_mode = "force_installed";
         };
         # keepassxc
         "keepassxc-browser@keepassxc.org" = {
-          install_url = "https://addons.mozilla.org/firefox/downloads/latest/keepassxc-browser/latest.xpi";
+          install_url = "https://addons.mozilla.org/firefox/downloads/latest/keepassxc-browser@keepassxc.org/latest.xpi";
           installation_mode = "force_installed";
         };
         # consent-o-matic
         "gdpr@cavi.au.dk" = {
-          install_url = "https://addons.mozilla.org/firefox/downloads/latest/consent-o-matic/latest.xpi";
+          install_url = "https://addons.mozilla.org/firefox/downloads/latest/gdpr@cavi.au.dk/latest.xpi";
+          installation_mode = "force_installed";
+        };
+        # french spelling dictionary
+        "fr-dicollecte@dictionaries.addons.mozilla.org" = {
+          install_url = "https://addons.mozilla.org/firefox/downloads/latest/fr-dicollecte@dictionaries.addons.mozilla.org/latest.xpi";
           installation_mode = "force_installed";
         };
       };
