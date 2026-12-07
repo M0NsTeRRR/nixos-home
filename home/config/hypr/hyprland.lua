@@ -112,8 +112,8 @@ hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("noctalia msg volume-mute"), { l
 hl.bind("XF86AudioMicMute",     hl.dsp.exec_cmd("noctalia msg mic-mute"),    { locked = true })
 -- push to mute for game
 for _, button in ipairs({ "mouse:275", "mouse:276" }) do
-  hl.bind(button, hl.dsp.exec_cmd("discord-mute 1"))
-  hl.bind(button, hl.dsp.exec_cmd("discord-mute 0"), { release = true })
+  hl.bind(button, hl.dsp.exec_cmd("discord-mute 1"), { non_consuming = true })
+  hl.bind(button, hl.dsp.exec_cmd("discord-mute 0"), { release = true, non_consuming = true })
 end
 hl.bind("XF86AudioPlay",        hl.dsp.exec_cmd("noctalia msg media toggle"),   { locked = true })
 hl.bind("XF86AudioNext",        hl.dsp.exec_cmd("noctalia msg media next"),     { locked = true })
