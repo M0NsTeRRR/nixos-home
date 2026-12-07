@@ -10,7 +10,8 @@
       steam-run
       protonup-ng
       goverlay # monitoring FPS, temperatures, CPU/GPU load and more
-      heroic # epic, gog games
+      epic-games-launcher
+      heroic # gog games
     ];
 
     programs = {
