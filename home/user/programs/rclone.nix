@@ -15,6 +15,17 @@
           type = "s3";
         };
       };
+      remote_s3 = {
+        config = {
+          endpoint = "https://s3.swiss-backup03.infomaniak.com";
+          env_auth = true;
+          location_constraint = "";
+          provider = "Minio";
+          region = "us-east-1";
+          server_side_encryption = "";
+          type = "s3";
+        };
+      };
     };
   };
 }
