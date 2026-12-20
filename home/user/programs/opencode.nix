@@ -98,7 +98,7 @@ in
       ];
 
       plugins = [
-        "@dietrichgebert/ponytail@v5.3.3"
+        "@dietrichgebert/ponytail@v5.4.0"
         "superpowers@git+https://github.com/obra/superpowers.git#v7.0.2"
       ];
     };
