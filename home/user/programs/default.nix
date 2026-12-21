@@ -9,10 +9,10 @@ let
     ./gpg.nix
     ./home-manager.nix
     ./hwatch.nix
-    ./k9s.nix
     ./keepassxc.nix
     ./kubecolor.nix
     ./kubeswitch.nix
+    ./luciole.nix
     ./onlyoffice.nix
     ./opencode.nix
     ./rclone.nix

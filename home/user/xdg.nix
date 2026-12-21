@@ -1,3 +1,8 @@
+{
+  inputs,
+  pkgs,
+  ...
+}:
 let
   browser = "firefox.desktop";
   editor = "vscode.desktop";
@@ -5,7 +10,6 @@ let
   image = "imv.desktop";
 in
 {
-
   xdg = {
     autostart.enable = true;
     configFile."mimeapps.list".force = true;
@@ -28,7 +32,7 @@ in
         "application/yaml" = editor;
         "text/markdown" = editor;
 
-        "inode/directory" = "nemo.desktop";
+        "inode/directory" = "dev.noctalia.luciole.desktop";
 
         "image/png" = image;
         "image/jpg" = image;
@@ -37,6 +41,26 @@ in
 
         "x-scheme-handler/tg" = telegram;
         "x-scheme-handler/tonsite" = telegram;
+      };
+    };
+    portal = {
+      enable = true;
+      extraPortals = [
+        inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
+        pkgs.xdg-desktop-portal-gtk
+      ];
+      config = {
+        # Overrides the packaged hyprland-portals.conf (default=hyprland;gtk), so keep default
+        hyprland = {
+          default = [
+            "hyprland"
+            "gtk"
+          ];
+          "org.freedesktop.impl.portal.FileChooser" = [
+            "luciole"
+            "gtk"
+          ];
+        };
       };
     };
     userDirs.enable = true;

@@ -46,6 +46,7 @@ let
     kubectl
     kubernetes-helm
     kubelogin-oidc
+    sofka
     fluxcd
     stern
     postgresql
@@ -73,7 +74,6 @@ let
       # DE (Desktop Environment) - stable
       hyprpicker # color picker
       hyprshot # screenshot utility
-      nemo # file manager
       nerd-fonts.jetbrains-mono # nerdfonts font
       qt6.qtwayland
       qt5.qtwayland

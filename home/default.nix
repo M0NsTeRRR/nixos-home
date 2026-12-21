@@ -55,6 +55,9 @@ in
         ]
         ++ lib.optionals (inputs ? noctalia) [
           inputs.noctalia.homeModules.default
+        ]
+        ++ lib.optionals (inputs ? luciole) [
+          inputs.luciole.homeModules.default
         ];
 
         nixpkgs.config.allowUnfreePredicate = allowUnfreePredicate;
