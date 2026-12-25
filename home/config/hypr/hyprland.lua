@@ -105,19 +105,25 @@ hl.device({
 -----------------------
 local mainMod = "SUPER"
 
-hl.bind("PRINT",                hl.dsp.exec_cmd("hyprshot -m region -o " .. os.getenv("HOME") .. "/Pictures"))
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("noctalia msg volume-up"),   { locked = true })
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("noctalia msg volume-down"), { locked = true })
-hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("noctalia msg volume-mute"), { locked = true })
-hl.bind("XF86AudioMicMute",     hl.dsp.exec_cmd("noctalia msg mic-mute"),    { locked = true })
 -- push to mute for game
 for _, button in ipairs({ "mouse:275", "mouse:276" }) do
   hl.bind(button, hl.dsp.exec_cmd("discord-mute 1"), { non_consuming = true })
   hl.bind(button, hl.dsp.exec_cmd("discord-mute 0"), { release = true, non_consuming = true })
 end
-hl.bind("XF86AudioPlay",        hl.dsp.exec_cmd("noctalia msg media toggle"),   { locked = true })
-hl.bind("XF86AudioNext",        hl.dsp.exec_cmd("noctalia msg media next"),     { locked = true })
-hl.bind("XF86AudioPrev",        hl.dsp.exec_cmd("noctalia msg media previous"), { locked = true })
+
+hl.bind("XF86AudioRaiseVolume",   hl.dsp.exec_cmd("noctalia msg volume-up"),   { locked = true })
+hl.bind("XF86AudioLowerVolume",   hl.dsp.exec_cmd("noctalia msg volume-down"), { locked = true })
+hl.bind("XF86AudioMute",          hl.dsp.exec_cmd("noctalia msg volume-mute"), { locked = true })
+hl.bind("XF86AudioMicMute",       hl.dsp.exec_cmd("noctalia msg mic-mute"),    { locked = true })
+hl.bind("XF86MonBrightnessDown",  hl.dsp.exec_cmd("noctalia msg brightness-down"), { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessUp",    hl.dsp.exec_cmd("noctalia msg brightness-up"),   { locked = true, repeating = true })
+hl.bind("XF86Display",            hl.dsp.exec_cmd("noctalia msg panel-toggle control-center monitor"))
+hl.bind("XF86WLAN",               hl.dsp.exec_cmd("noctalia msg wifi-toggle"), { locked = true })
+hl.bind("XF86NotificationCenter", hl.dsp.exec_cmd("noctalia msg panel-toggle control-center notifications"))
+hl.bind("XF86AudioPlay",          hl.dsp.exec_cmd("noctalia msg media toggle"),   { locked = true })
+hl.bind("XF86AudioNext",          hl.dsp.exec_cmd("noctalia msg media next"),     { locked = true })
+hl.bind("XF86AudioPrev",          hl.dsp.exec_cmd("noctalia msg media previous"), { locked = true })
+hl.bind("PRINT",                  hl.dsp.exec_cmd("hyprshot -m region -o " .. os.getenv("HOME") .. "/Pictures"))
 
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"))
 hl.bind(mainMod .. " + C", hl.dsp.window.close())
