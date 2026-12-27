@@ -77,7 +77,7 @@
 
       eachSystem =
         f: nixpkgs-stable.lib.genAttrs (import systems) (system: f nixpkgs-stable.legacyPackages.${system});
-      lib = nixpkgs-stable.lib;
+      inherit (nixpkgs-stable) lib;
       treefmtEval = eachSystem (pkgs: treefmt-nix.lib.evalModule pkgs ./treefmt.nix);
 
       allowUnfreePredicate =

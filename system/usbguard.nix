@@ -5,8 +5,8 @@ in
 {
   config = lib.mkIf cfg.enable {
     services.usbguard = {
-      enable = cfg.enable;
-      rules = cfg.rules;
+      inherit (cfg) enable;
+      inherit (cfg) rules;
     };
   };
 }

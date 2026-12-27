@@ -43,7 +43,7 @@ in
           pkgs-unstable
           wslEnabled
           ;
-        mySystem = config.mySystem;
+        inherit (config) mySystem;
         guiEnabled = !wslEnabled && config.mySystem.gui.enable;
         nvidiaEnabled = lib.elem "nvidia" config.services.xserver.videoDrivers;
       };
