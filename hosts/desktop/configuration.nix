@@ -74,23 +74,19 @@
         -----------------------
         ---- MONITORS ---------
         -----------------------
-        hl.monitor({ output = "DP-1", mode = "2560x1440@240.00", position = "0x0",     scale = 1 })
-        hl.monitor({ output = "DP-2", mode = "2560x1440@144.00", position = "-2560x0", scale = 1 })
-        hl.monitor({ output = "",     mode = "preferred",        position = "auto",    scale = "auto" })
+        local aorus = "desc:GIGA-BYTE TECHNOLOGY CO. LTD. AORUS FI32Q X"
+        local msi   = "desc:Microstep MSI G321Q DB9A15270000"
+
+        hl.monitor({ output = aorus, mode = "2560x1440@240.00", position = "0x0",     scale = 1 })
+        hl.monitor({ output = msi,   mode = "2560x1440@144.00", position = "-2560x0", scale = 1 })
+        hl.monitor({ output = "",    mode = "preferred",        position = "auto",    scale = "auto" })
 
         -----------------------
         ---- WORKSPACES -------
         -----------------------
-        hl.workspace_rule({ workspace = "1",  monitor = "DP-1", persistent = true })
-        hl.workspace_rule({ workspace = "2",  monitor = "DP-1", persistent = true })
-        hl.workspace_rule({ workspace = "3",  monitor = "DP-1", persistent = true })
-        hl.workspace_rule({ workspace = "4",  monitor = "DP-1", persistent = true })
-        hl.workspace_rule({ workspace = "5",  monitor = "DP-1", persistent = true })
-        hl.workspace_rule({ workspace = "6",  monitor = "DP-1", persistent = true })
-        hl.workspace_rule({ workspace = "7",  monitor = "DP-1", persistent = true })
-        hl.workspace_rule({ workspace = "8",  monitor = "DP-1", persistent = true })
-        hl.workspace_rule({ workspace = "9",  monitor = "DP-2", persistent = true })
-        hl.workspace_rule({ workspace = "10", monitor = "DP-2", persistent = true })
+        for i = 1, 10 do
+          hl.workspace_rule({ workspace = tostring(i), monitor = i <= 8 and aorus or msi, persistent = true })
+        end
       ''
     ];
   };
