@@ -3,7 +3,7 @@ let
   anthropic-skills = pkgs.fetchFromGitHub {
     owner = "anthropics";
     repo = "skills";
-    rev = "e4bb5d960d87126ff3b3a8af1a104b7db67560ba";
+    rev = "719bc4d770751e89b8937629f83a2f87bcdef070";
     hash = "sha256-Gr9LatjawHHK9uKpoclWoiDHZ0NTpP3/4Pmeatl8p/Q=";
   };
 in
