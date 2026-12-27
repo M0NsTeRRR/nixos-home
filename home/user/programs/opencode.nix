@@ -1,12 +1,8 @@
-{ pkgs, pkgs-unstable, ... }:
-let
-  anthropic-skills = pkgs.fetchFromGitHub {
-    owner = "anthropics";
-    repo = "skills";
-    rev = "e4bb5d960d87126ff3b3a8af1a104b7db67560ba";
-    hash = "sha256-Gr9LatjawHHK9uKpoclWoiDHZ0NTpP3/4Pmeatl8p/Q=";
-  };
-in
+{
+  pkgs-unstable,
+  inputs,
+  ...
+}:
 {
   home.packages = [ pkgs-unstable.claude-code ];
 
@@ -16,7 +12,7 @@ in
 
     cli.theme.name = "opencode";
 
-    skills.skill-creator = "${anthropic-skills}/skills/skill-creator";
+    skills.skill-creator = "${inputs.anthropic-skills}/skills/skill-creator";
 
     settings = {
       share = "disabled";
