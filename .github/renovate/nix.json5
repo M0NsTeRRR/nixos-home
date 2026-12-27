@@ -16,4 +16,12 @@
       currentValueTemplate: 'main',
     },
   ],
+  packageRules: [
+    {
+      matchDatasources: [
+        'git-refs',
+      ],
+      minimumReleaseAgeBehaviour: 'timestamp-optional',
+    },
+  ],
 }
