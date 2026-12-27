@@ -22,6 +22,7 @@ let
     golangci-lint
     rustup
     lldb # rust debugger
+    nixd
     protobuf
     bpftrace
     yq-go # command-line YAML, JSON, XML, CSV, TOML

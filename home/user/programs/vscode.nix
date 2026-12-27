@@ -1,4 +1,12 @@
-{ pkgs-unstable, mySystem, ... }:
+{
+  pkgs-unstable,
+  mySystem,
+  hostName,
+  ...
+}:
+let
+  flake = "/home/${mySystem.user.name}/development/nixos-home";
+in
 {
   programs.vscode = {
     enable = true;
@@ -41,6 +49,15 @@
           "--fast-only"
         ];
         "go.lintTool" = "golangci-lint";
+        "nix.enableLanguageServer" = true;
+        "nix.serverPath" = "nixd";
+        "nix.serverSettings".nixd = {
+          nixpkgs.expr = "import (builtins.getFlake \"${flake}\").inputs.nixpkgs-unstable { }";
+          options = {
+            nixos.expr = "(builtins.getFlake \"${flake}\").nixosConfigurations.${hostName}.options";
+            home-manager.expr = "(builtins.getFlake \"${flake}\").nixosConfigurations.${hostName}.options.home-manager.users.type.getSubOptions []";
+          };
+        };
         "python.languageServer" = "None";
         "python.missingPackage.severity" = "Error";
         "python.testing.pytestArgs" = [ "-vv" ];

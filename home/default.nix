@@ -44,6 +44,7 @@ in
           wslEnabled
           ;
         inherit (config) mySystem;
+        inherit (config.networking) hostName;
         guiEnabled = !wslEnabled && config.mySystem.gui.enable;
         nvidiaEnabled = lib.elem "nvidia" config.services.xserver.videoDrivers;
       };
