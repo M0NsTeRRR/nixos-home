@@ -102,7 +102,8 @@ in
         jnoortheen.nix-ide
         editorconfig.editorconfig
         redhat.vscode-yaml
-        # tombi-toml.tombi
+        tombi-toml.tombi
+        # d2lang.d2lang
         ms-vscode.makefile-tools
       ];
     };
