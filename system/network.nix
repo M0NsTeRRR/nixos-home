@@ -8,6 +8,10 @@
     networkmanager = {
       enable = true;
       wifi.powersave = true;
+      settings.connectivity = {
+        uri = "http://nmcheck.gnome.org/check_network_status.txt";
+        interval = 60;
+      };
     };
     nftables.enable = true;
     firewall = rec {
