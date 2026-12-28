@@ -14,6 +14,14 @@
 
   boot.supportedFilesystems = [ "btrfs" ];
 
+  # PCR 7 is mispredicted by systemd-pcrlock on this board: the firmware measures
+  # a Secure Boot authority (GPU option ROM) before the separator, but pcrlock
+  # assumes they all come after. https://github.com/systemd/systemd/issues/40381
+  boot.lanzaboote.measuredBoot.pcrs = lib.mkForce [
+    0
+    4
+  ];
+
   mySystem = {
     game.enable = true;
     nvidia.enable = true;
