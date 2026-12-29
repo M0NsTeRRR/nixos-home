@@ -13,6 +13,8 @@
     ../../home
   ];
 
+  system.stateVersion = "24.05";
+
   boot.supportedFilesystems = [ "btrfs" ];
 
   mySystem = {
@@ -44,7 +46,6 @@
     solaar = {
       enable = true;
     };
-    stateVersion = "24.05";
   };
 
   home-manager.users.${config.mySystem.user.name} = {

@@ -12,6 +12,8 @@
     ../../home
   ];
 
+  system.stateVersion = "24.05";
+
   boot.supportedFilesystems = [ "btrfs" ];
 
   # PCR 7 is mispredicted by systemd-pcrlock on this board: the firmware measures
@@ -61,7 +63,6 @@
     solaar = {
       enable = true;
     };
-    stateVersion = "24.05";
   };
 
   home-manager.users.${config.mySystem.user.name} = {
